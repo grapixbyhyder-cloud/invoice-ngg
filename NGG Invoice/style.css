@@ -1,0 +1,516 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8fafc; /* Subtle Neutral Background */
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* keep content near the top */
+  padding: 30px;
+}
+
+/* Keep content centered inside */
+.container {
+  max-width: 900px;
+  margin: auto;
+  display: none; /* Keep hidden until authorized */
+  width: 100%;
+}
+
+/* TOOLBAR STYLES */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0;
+  justify-content: center;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.toolbar button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.remove-toolbar-btn {
+  background: #ffeded;
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d !important;
+  font-size: 12px;
+  padding: 5px 10px !important;
+}
+
+.logout-button { background: #ff4d4d; color: white; }
+.add-button { background: #4a5cff; color: white; }
+.exit-fullscreen-button { background: #6c757d; color: white; }
+.download-button { background: #28a745; color: white; }
+.toolbar button:hover { opacity: 0.8; transform: translateY(-1px); }
+.invoice {
+  background: white;
+  padding: 40px;
+  border-radius: 0 0 10px 10px;
+  overflow-x: auto; /* Allows table to scroll horizontally on small screens */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* HEADER */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #4a5cff;
+  padding-bottom: 20px;
+  margin-bottom: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 140px;
+  max-width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.invoice-info {
+  text-align: right;
+}
+
+.invoice-info h1 {
+  color: #4a5cff;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.invoice-info p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.invoice-info strong {
+  color: #333;
+}
+
+.invoice-info input {
+  width: 140px;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0 0 0 5px;
+}
+
+/* SECTION */
+.section {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+}
+
+.section h3, .footer h3 {
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #4a5cff;
+  display: inline-block;
+}
+
+.section div {
+  width: 48%;
+}
+
+.section input, .section textarea {
+  font-size: 14px;
+}
+
+/* INPUT */
+input, textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 5px;
+  margin-bottom: 10px; /* Added vertical spacing for inputs */
+  border: 1px solid #ddd; 
+  border-radius: 4px;
+}
+
+textarea {
+  resize: none;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+thead th {
+  background: linear-gradient(135deg, #4a5cff 0%, #3a4bcc 100%);
+  color: white;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8f9ff;
+}
+
+tbody tr:hover {
+  background-color: #f0f2ff;
+}
+
+table input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+table input:focus {
+  outline: none;
+  border-color: #4a5cff;
+  box-shadow: 0 0 0 2px rgba(74, 92, 255, 0.1);
+}
+
+.total {
+  font-weight: 600;
+  color: #333;
+  text-align: right;
+  padding-right: 16px !important;
+}
+/* SUMMARY */
+.summary {
+  text-align: right;
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8f9ff;
+  border-radius: 8px;
+  border: 1px solid #eef2f7;
+}
+
+.summary p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.summary input {
+  width: 60px;
+  padding: 4px 8px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.summary h2 {
+  margin: 15px 0 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a5cff;
+  padding-top: 15px;
+  border-top: 2px solid #4a5cff;
+}
+
+.summary h2 span {
+  font-size: 28px;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 25px;
+}
+
+.payment-section {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.payment {
+  flex: 1;
+}
+
+.payment h3 {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.bank-details {
+  background: linear-gradient(135deg, #fcfdff 0%, #f0f4ff 100%);
+  padding: 18px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid #e0e8ff;
+  box-shadow: 0 2px 4px rgba(74, 92, 255, 0.05);
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #555;
+  width: 140px;
+  flex: 0 0 140px;
+}
+
+.detail-value {
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+  text-align: left;
+  word-break: break-word;
+  padding-left: 10px;
+}
+
+.thank-you {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.thank-you p {
+  color: #4a5cff;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.error-field {
+  border: 2px solid #ff4d4d !important;
+  background-color: #fff5f5;
+}
+
+/* PIN ENTRY OVERLAY */
+#pin-overlay {
+  display: none; /* Hidden by default, shown by JS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* Dark overlay */
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+.pin-container {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.pin-container h2 {
+  color: #4a5cff;
+  margin-bottom: 20px;
+}
+
+.pin-container input {
+  width: calc(100% - 20px);
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.error-message {
+  color: #ff4d4d;
+  font-size: 0.9em;
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+/* Spinner styles */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  animation: spin 1s linear infinite;
+  display: inline-block; /* Ensure it's inline with text */
+  vertical-align: middle; /* Align with button text */
+  margin-left: 5px; /* Space between text and spinner if both visible */
+}
+
+/* Keyframe for spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pin-container button.loading {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.pin-container button {
+  width: 100%;
+  padding: 10px;
+  background: #4a5cff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.pin-container button:hover:not(:disabled) {
+  background: #3a4bcc;
+}
+
+.pin-container button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+/* SHAKE ANIMATION */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+  border-color: #ff4d4d !important;
+}
+
+/* LANDSCAPE ENFORCEMENT */
+#orientation-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; 
+  width: 100%; height: 100%;
+  background: #4a5cff;
+  color: white;
+  z-index: 10001; /* Above PIN overlay */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.lock-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: white;
+  color: #4a5cff;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+@media screen and (max-width: 900px) and (orientation: portrait) {
+  #orientation-overlay {
+    display: flex;
+  }
+  .container {
+    display: none;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+  body {
+    padding: 15px;
+  }
+  .toolbar {
+    justify-content: center;
+  }
+  .top {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Space between logo and invoice info */
+    text-align: center;
+  }
+  .invoice {
+    padding: 20px; /* Reduce invoice padding on mobile */
+  }
+  .logo {
+    width: 100%;
+    max-width: 280px;
+  }
+  .section, .footer {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .section div, .payment, .notes {
+    width: 100%;
+  }
+  .payment-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .detail-label {
+    min-width: 110px;
+    font-size: 13px;
+  }
+  .bank-details {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+}

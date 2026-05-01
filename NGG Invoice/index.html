@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="orientation-overlay">
+  <div class="message">
+    <h2>Please rotate your device</h2>
+    <p>This invoice tool works best in landscape mode.</p>
+    <button class="lock-button" onclick="lockOrientation()">Rotate & Lock Screen</button>
+  </div>
+</div>
+
+<!-- PIN Entry Overlay -->
+<div id="pin-overlay">
+  <div class="pin-container">
+    <h2>Enter PIN to Access</h2>
+    <input type="password" id="pinInput" placeholder="Enter PIN" required>
+    <button id="pinSubmit">
+      <span class="button-text">Enter</span>
+      <span class="spinner" style="display: none;"></span>
+    </button>
+    <p id="pinError" class="error-message"></p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOOLBAR (Outside Invoice) -->
+  <div class="toolbar">
+    <div id="removeButtonsContainer" style="display: flex; gap: 5px; flex-wrap: wrap;"></div>
+    <button class="add-button" onclick="addRow()">+ Add Item</button>
+    <button id="exitFullscreenBtn" class="exit-fullscreen-button" onclick="exitFullscreen()" style="display: none;">Exit Fullscreen</button>
+    <button class="download-button" onclick="generatePDF()">Download PDF</button>
+  </div>
+
+  <div class="invoice" id="invoice">
+
+    <!-- HEADER -->
+    <div class="top">
+      <div class="brand">
+        <img src="logo.png" class="logo">
+      </div>
+      
+      <div class="invoice-info">
+        <h1>INVOICE</h1>
+        <p><strong>Invoice #:</strong> <input id="invoiceNo"></p>
+        <p><strong>Date:</strong> <input type="date" id="invoiceDate"></p>
+        <p><strong>Due:</strong> <input type="date" id="dueDate"></p>
+      </div>
+    </div>
+
+    <!-- CLIENT -->
+    <div class="section">
+      <div>
+        <h3>From</h3>
+        <input id="fromName" placeholder="Your Name">
+        <textarea id="fromAddress" placeholder="Address"></textarea>
+      </div>
+
+      <div>
+        <h3>Bill To</h3>
+        <input id="billTo" placeholder="Client Name">
+        <textarea id="billAddress" placeholder="Client Address"></textarea>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <table id="items">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr class="item-row">
+          <td><input type="text" placeholder="Item description"></td>
+          <td><input type="number" class="qty" value="1" min="1"></td>
+          <td><input type="number" class="price" value="0.00" min="0" step="0.01"></td>
+          <td class="total">0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- TOTALS -->
+    <div class="summary">
+      <p>Subtotal ₹ <span id="subtotal">0.00</span></p>
+      <p>Tax (%) <input type="number" id="tax" value="0" min="0" step="0.01"></p>
+      <p>Discount (%) <input type="number" id="discount" value="0" min="0" step="0.01"></p>
+      <h2>Total ₹ <span id="finalTotal">0.00</span></h2>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+      <div class="payment-section">
+        <div class="payment">
+          <h3>Bank Details</h3>
+          <div class="bank-details">
+            <div class="detail-row">
+              <span class="detail-label">Account Holder:</span>
+              <span class="detail-value">Nima Goos Goos Private Limited</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Account Number:</span>
+              <span class="detail-value">50200090050710</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">IFSC:</span>
+              <span class="detail-value">HDFC0002369</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Branch:</span>
+              <span class="detail-value">Leh</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Account Type:</span>
+              <span class="detail-value">Current Account</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thank-you">
+        <p>Thank you for your business!</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
